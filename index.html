@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1120">
+  <meta name="description" content="Interactive Operating Systems and DBMS visualizers for computer science labs.">
+  <title>CS Lab Visualizer</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="CS Lab home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">CS Lab</span><span class="version-badge">v1.0</span>
+      </a>
+      <nav class="side-nav">
+        <p class="nav-label">Overview</p>
+        <a href="#home" class="nav-link" data-route="home"><span class="nav-icon">⌂</span>Dashboard</a>
+        <p class="nav-label">Operating Systems</p>
+        <a href="#cpu" class="nav-link" data-route="cpu"><span class="nav-icon">▥</span>CPU Scheduling</a>
+        <a href="#page" class="nav-link" data-route="page"><span class="nav-icon">▦</span>Page Replacement</a>
+        <p class="nav-label">DBMS</p>
+        <a href="#dbms" class="nav-link" data-route="dbms"><span class="nav-icon">⌗</span>Relational Algebra</a>
+        <p class="nav-label nav-label-soon">Coming soon</p>
+        <span class="nav-link nav-disabled"><span class="nav-icon">◈</span>Banker's Algorithm<span class="soon-badge">Soon</span></span>
+        <span class="nav-link nav-disabled"><span class="nav-icon">↔</span>Disk Scheduling<span class="soon-badge">Soon</span></span>
+        <span class="nav-link nav-disabled"><span class="nav-icon">▤</span>Normalization<span class="soon-badge">Soon</span></span>
+        <span class="nav-link nav-disabled"><span class="nav-icon">⌘</span>SQL Playground<span class="soon-badge">Soon</span></span>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span>All systems operational</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="topbar-title" id="active-title">Dashboard</div>
+        <div class="topbar-actions"><span class="topbar-caption">Interactive lab</span><button class="theme-button" id="theme-toggle" aria-label="Switch to light theme"><span class="theme-icon">☼</span><span class="theme-label">Light</span></button></div>
+      </header>
+      <div class="workspace">
+        <section class="view" id="view-home" data-title="Dashboard">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"><span class="status-dot"></span>CS LAB VISUALIZER</span>
+              <h1>Make the abstract<br><span class="gradient-text">feel intuitive.</span></h1>
+              <p>Interactive OS &amp; DBMS Lab — no reloads, deterministic math, step-by-step traces. Explore the ideas behind the systems you use every day.</p>
+              <a class="button button-primary hero-button" href="#cpu">Explore the lab <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-center">CS<span>LAB</span></div><div class="art-chip chip-one">CPU</div><div class="art-chip chip-two">DB</div></div>
+          </div>
+          <div class="section-heading filter-heading"><div><h2>Explore modules</h2><p>Choose a lab to get started.</p></div><div class="filter-tabs" role="group" aria-label="Filter modules"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="os">Operating Systems</button><button class="filter-tab" data-filter="dbms">DBMS</button></div></div>
+          <div class="module-grid">
+            <a class="module-card" href="#cpu" data-category="os"><div class="module-card-top"><span class="module-icon cyan">▥</span><span class="badge badge-live">Live</span></div><h3>CPU Scheduling</h3><p>Compare scheduling strategies and see how the CPU allocates time across processes.</p><span class="card-link">Open visualizer <b>→</b></span></a>
+            <a class="module-card" href="#page" data-category="os"><div class="module-card-top"><span class="module-icon purple">▦</span><span class="badge badge-live">Live</span></div><h3>Page Replacement</h3><p>Trace memory frames and learn how page replacement policies handle misses.</p><span class="card-link">Open visualizer <b>→</b></span></a>
+            <a class="module-card" href="#dbms" data-category="dbms"><div class="module-card-top"><span class="module-icon green">⌗</span><span class="badge badge-live">Live</span></div><h3>Relational Algebra</h3><p>Query sample relations with selection, projection, set operations, and joins.</p><span class="card-link">Open visualizer <b>→</b></span></a>
+            <div class="module-card module-card-muted" data-category="os"><div class="module-card-top"><span class="module-icon amber">◈</span><span class="badge badge-soon">Coming soon</span></div><h3>Banker's Algorithm</h3><p>Explore safe states, resource allocation, and deadlock avoidance.</p><span class="card-link">In the works</span></div>
+            <div class="module-card module-card-muted" data-category="os"><div class="module-card-top"><span class="module-icon blue">↔</span><span class="badge badge-soon">Coming soon</span></div><h3>Disk Scheduling</h3><p>Visualize disk head movement across common scheduling algorithms.</p><span class="card-link">In the works</span></div>
+            <div class="module-card module-card-muted" data-category="dbms"><div class="module-card-top"><span class="module-icon rose">▤</span><span class="badge badge-soon">Coming soon</span></div><h3>Normalization</h3><p>Understand functional dependencies and schema decomposition.</p><span class="card-link">In the works</span></div>
+          </div>
+          <footer class="page-footer">Built for curious minds <span>·</span> Learn by doing</footer>
+        </section>
+
+        <section class="view" id="view-cpu" data-title="CPU Scheduling" hidden>
+          <div class="page-intro"><span class="eyebrow">OPERATING SYSTEMS / PROCESS MANAGEMENT</span><h1>CPU Scheduling</h1><p>See how scheduling policies decide which process gets the CPU next.</p></div>
+          <div class="panel controls-panel">
+            <div class="panel-heading"><div><h2>Simulation setup</h2><p>Configure your process workload.</p></div><span class="step-number">01</span></div>
+            <div class="controls-row">
+              <label class="field"><span>Algorithm</span><select id="cpu-algorithm"><option value="fcfs">FCFS</option><option value="sjf">SJF Non-Preemptive</option><option value="srtf">SRTF Preemptive</option><option value="rr">Round Robin</option></select></label>
+              <label class="field quantum-field" id="quantum-field" hidden><span>Time quantum</span><input id="time-quantum" type="number" min="1" step="1" value="2"></label>
+              <div class="control-actions"><button class="button button-secondary" id="add-process">＋ Add Process</button><button class="button button-ghost" id="cpu-sample">Load Sample</button></div>
+            </div>
+            <div class="run-row"><span class="helper-text">Set arrival and burst times for each process.</span><div><button class="button button-danger-ghost" id="cpu-clear">Clear</button><button class="button button-primary" id="cpu-run">Run Visualizer <span aria-hidden="true">→</span></button></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h2>Process table</h2><p>Arrival time (AT) and burst time (BT) use time units.</p></div><span class="step-number">02</span></div>
+            <div class="table-wrap"><table class="data-table" id="process-table"><thead><tr><th>Process</th><th>Arrival time (AT)</th><th>Burst time (BT)</th><th class="action-column">Action</th></tr></thead><tbody id="process-rows"></tbody></table></div>
+          </div>
+          <div class="panel output-panel">
+            <div class="panel-heading"><div><h2>Execution trace</h2><p>Timeline, process metrics, and scheduling decisions.</p></div><span class="step-number">03</span></div>
+            <div id="cpu-output" class="output-content"><div class="empty-state"><span class="empty-icon">⌁</span><h3>Ready when you are</h3><p>Run the visualizer to generate the Gantt chart and process metrics.</p></div></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-page" data-title="Page Replacement" hidden>
+          <div class="page-intro"><span class="eyebrow">OPERATING SYSTEMS / MEMORY MANAGEMENT</span><h1>Page Replacement</h1><p>Follow pages as they enter memory and compare replacement policies.</p></div>
+          <div class="panel controls-panel">
+            <div class="panel-heading"><div><h2>Simulation setup</h2><p>Choose a policy and define your reference string.</p></div><span class="step-number">01</span></div>
+            <div class="controls-row page-controls">
+              <label class="field"><span>Algorithm</span><select id="page-algorithm"><option value="fifo">FCFS (FIFO)</option><option value="lru">LRU</option><option value="optimal">Optimal</option></select></label>
+              <label class="field reference-field"><span>Reference string</span><input id="reference-string" type="text" value="7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2" placeholder="e.g. 7, 0, 1, 2, 0"></label>
+              <label class="field frame-field"><span>Frames</span><input id="frame-count" type="number" min="1" max="7" step="1" value="3"></label>
+              <div class="control-actions"><button class="button button-ghost" id="page-sample">Load Sample</button></div>
+            </div>
+            <div class="run-row"><span class="helper-text">Use integers separated by commas or spaces. 1–7 frames.</span><div><button class="button button-danger-ghost" id="page-clear">Clear</button><button class="button button-primary" id="page-run">Run Visualizer <span aria-hidden="true">→</span></button></div></div>
+          </div>
+          <div class="panel output-panel">
+            <div class="panel-heading"><div><h2>Memory trace</h2><p>Each column shows memory immediately after a page reference.</p></div><span class="step-number">02</span></div>
+            <div id="page-output" class="output-content"><div class="empty-state"><span class="empty-icon">▦</span><h3>Memory is waiting</h3><p>Run the visualizer to see page hits, faults, and replacement decisions.</p></div></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-dbms" data-title="Relational Algebra" hidden>
+          <div class="page-intro"><span class="eyebrow">DATABASE SYSTEMS / QUERY FOUNDATIONS</span><h1>Relational Algebra</h1><p>Build queries visually and connect formal notation to their results.</p></div>
+          <div class="relation-grid">
+            <div class="panel relation-panel"><div class="panel-heading"><div><h2>Students</h2><p>Relation · 5 tuples</p></div><span class="relation-symbol">R₁</span></div><div class="table-wrap" id="students-table"></div></div>
+            <div class="panel relation-panel"><div class="panel-heading"><div><h2>Courses</h2><p>Relation · 4 tuples</p></div><span class="relation-symbol">R₂</span></div><div class="table-wrap" id="courses-table"></div></div>
+          </div>
+          <div class="panel operations-panel"><div class="panel-heading"><div><h2>Choose an operation</h2><p>Apply an operator to the sample relations.</p></div></div>
+            <div class="operation-tabs" role="tablist" aria-label="Relational algebra operations">
+              <button class="operation-tab active" data-operation="selection">σ <span>Selection</span></button>
+              <button class="operation-tab" data-operation="projection">π <span>Projection</span></button>
+              <button class="operation-tab" data-operation="union">∪ <span>Union</span></button>
+              <button class="operation-tab" data-operation="intersection">∩ <span>Intersection</span></button>
+              <button class="operation-tab" data-operation="join">⋈ <span>Natural Join</span></button>
+            </div>
+            <div class="operation-controls" id="operation-controls"></div>
+            <div class="expression-box"><span class="expression-label">RELATIONAL ALGEBRA EXPRESSION</span><code id="ra-expression">σ(Marks ≥ 80)(Students)</code></div>
+            <div class="result-heading"><div><h3>Query result</h3><p id="ra-explanation">Filters rows that satisfy a predicate; all original columns are retained.</p></div><span class="result-count" id="result-count">0 tuples</span></div>
+            <div class="table-wrap result-table-wrap" id="ra-result"></div>
+          </div>
+          <footer class="page-footer">Relations are immutable · Results are computed in your browser</footer>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
