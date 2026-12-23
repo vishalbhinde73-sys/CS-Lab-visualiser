@@ -326,11 +326,11 @@ let initialized = false;
       <ol class="trace-log">${logRows}</ol>`;
   }
 
-  function runCpuVisualizer() {
+  function runCpuVisualizer(notify = true) {
     const processes = validateProcesses();
     if (!processes) return;
 
-    const algorithm = document.getElementById("cpu-algorithm").value;
+    const algorithm = document.querySelector(".algorithm-tab.active")?.dataset.algorithm;
     let result;
     if (algorithm === "fcfs") {
       result = fcfs(processes);
@@ -349,17 +349,23 @@ let initialized = false;
     }
 
     renderCpuOutput(result);
-    window.CSLab?.toast("CPU schedule generated.");
+    if (notify) window.CSLab?.toast("CPU schedule generated.");
   }
 
   export function initializeCpuScheduling() {
     if (initialized) return;
     initialized = true;
 
-    const algorithm = document.getElementById("cpu-algorithm");
     const quantumField = document.getElementById("quantum-field");
-    algorithm?.addEventListener("change", () => {
-      quantumField.hidden = algorithm.value !== "rr";
+    document.querySelectorAll(".algorithm-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".algorithm-tab").forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        quantumField.hidden = tab.dataset.algorithm !== "rr";
+      });
     });
 
     document.getElementById("add-process")?.addEventListener("click", () => {
@@ -383,4 +389,6 @@ let initialized = false;
     document.getElementById("cpu-run")?.addEventListener("click", runCpuVisualizer);
 
     loadSample();
+    quantumField.hidden = false;
+    runCpuVisualizer(false);
   }

@@ -117,6 +117,9 @@ a.module-card:hover { border-color: rgba(56, 189, 248, .55); background: color-m
 .page-intro { margin: 8px 0 23px; }
 .page-intro h1 { margin: 10px 0 5px; font-size: 30px; letter-spacing: -1.1px; }
 .page-intro > p { margin: 0; color: var(--muted); font-size: 12px; }
+.algorithm-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: -5px 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 13px; }
+.algorithm-tab { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); padding: 7px 10px; color: var(--muted); cursor: pointer; font: 10px var(--ui-font); transition: border-color .15s, color .15s, background .15s; }
+.algorithm-tab:hover, .algorithm-tab.active { border-color: var(--primary); background: rgba(56,189,248,.09); color: var(--primary); }
 .panel { margin-bottom: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 18px; }
 .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
 .panel-heading h2 { margin: 0 0 4px; font-size: 14px; font-weight: 650; letter-spacing: -.2px; }
@@ -168,6 +171,7 @@ a.module-card:hover { border-color: rgba(56, 189, 248, .55); background: color-m
   .reference-field { flex: 1; }
 }
 @media (max-width: 700px) {
+  .algorithm-tab { flex: 1 1 40%; }
   .sidebar { z-index: 40; transform: translateX(-100%); transition: transform .22s ease; }
   .sidebar.open { transform: translateX(0); }
   .sidebar-scrim { position: fixed; z-index: 30; inset: 0; display: none; background: rgba(0,0,0,.55); }

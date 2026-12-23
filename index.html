@@ -65,10 +65,15 @@
 
         <section class="view" id="view-cpu" data-title="CPU Scheduling" hidden>
           <div class="page-intro"><span class="eyebrow">OPERATING SYSTEMS / PROCESS MANAGEMENT</span><h1>CPU Scheduling</h1><p>See how scheduling policies decide which process gets the CPU next.</p></div>
+          <div class="algorithm-tabs" role="group" aria-label="CPU scheduling algorithms">
+            <button class="algorithm-tab" type="button" data-algorithm="fcfs" aria-pressed="false">FCFS</button>
+            <button class="algorithm-tab" type="button" data-algorithm="sjf" aria-pressed="false">SJF Non-Preemptive</button>
+            <button class="algorithm-tab" type="button" data-algorithm="srtf" aria-pressed="false">SRTF Preemptive</button>
+            <button class="algorithm-tab active" type="button" data-algorithm="rr" aria-pressed="true">Round Robin</button>
+          </div>
           <div class="panel controls-panel">
             <div class="panel-heading"><div><h2>Simulation setup</h2><p>Configure your process workload.</p></div><span class="step-number">01</span></div>
             <div class="controls-row">
-              <label class="field"><span>Algorithm</span><select id="cpu-algorithm"><option value="fcfs">FCFS</option><option value="sjf">SJF Non-Preemptive</option><option value="srtf">SRTF Preemptive</option><option value="rr">Round Robin</option></select></label>
               <label class="field quantum-field" id="quantum-field" hidden><span>Time quantum</span><input id="time-quantum" type="number" min="1" step="1" value="2"></label>
               <div class="control-actions"><button class="button button-secondary" id="add-process">＋ Add Process</button><button class="button button-ghost" id="cpu-sample">Load Sample</button></div>
             </div>
